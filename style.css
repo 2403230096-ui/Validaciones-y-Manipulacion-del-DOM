@@ -1,0 +1,750 @@
+/* ═══════════════════════════════════════════════
+   MEGAMAN ZX · MiniBlog CSS
+   ═══════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap');
+
+/* ══════════════════════════
+   VARIABLES
+   Paleta de colores y tipografías del proyecto.
+══════════════════════════ */
+
+:root {
+  --bg-deep:    #050A14;   /* Fondo principal de la página */
+  --bg-panel:   #0A1628;   /* Fondo del header y paneles */
+  --bg-card:    #0D1F3C;   /* Fondo de tarjetas y elementos */
+
+  --cyan:       #fc6262;   /* Color de acento principal (rojo) */
+  --cyan-dim:   #0097A7;   /* Color de acento secundario (hover) */
+  --green-bio:  #00E676;   /* Color para elementos bio/energia */
+
+  --text-main:  #C8E6FF;   /* Texto principal */
+  --text-muted: #4A7A9B;   /* Texto secundario / muted */
+  --text-dim:   #1E3A5F;   /* Texto muy tenue / separadores */
+
+  --border:     rgba(0, 229, 255, 0.2); /* Borde sutil con transparencia */
+
+  --font-hud:   'Orbitron', monospace;  /* Fuente para títulos/HUD */
+  --font-body:  'Exo 2', sans-serif;    /* Fuente para texto corrido */
+}
+
+/* ══════════════════════════
+   RESET
+   Normaliza márgenes, padding y box-sizing
+   en todos los elementos del navegador.
+══════════════════════════ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+img { display: block; max-width: 100%; }
+a   { text-decoration: none; color: inherit; }
+ul  { list-style: none; }
+
+/* ══════════════════════════
+   HEADER
+   Bootstrap "sticky-top" ya maneja el position: sticky.
+   Aquí definimos los colores y bordes propios del diseño.
+══════════════════════════ */
+
+.site-header {
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border);
+  border-top: 2px solid var(--cyan);
+  /* sticky-top de Bootstrap agrega z-index y position automáticamente */
+}
+
+/* Imagen del logo en el header */
+.site-header img {
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  border: 1px solid var(--cyan-dim);
+  flex-shrink: 0;
+  transition: border-color 0.2s;
+}
+
+.site-header img:hover {
+  border-color: var(--cyan);
+}
+
+/* Texto del logo — usa fuente HUD del proyecto */
+.Logo {
+  font-family: var(--font-hud);
+  font-size: clamp(0.85rem, 2vw, 1.1rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════
+   NAVEGACIÓN — DESKTOP
+   Los links del menú horizontal.
+══════════════════════════ */
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 1.75rem);
+  padding: 0;
+  margin: 0;
+}
+
+.site-nav a {
+  font-family: var(--font-hud);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 0.35rem 0;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.site-nav a:hover {
+  color: var(--cyan);
+  border-bottom-color: var(--cyan);
+}
+
+/* Primer ítem activo por defecto */
+.site-nav li:first-child a {
+  color: var(--cyan);
+  border-bottom-color: var(--cyan);
+}
+
+/* ══════════════════════════
+   NAVEGACIÓN — MENÚ MÓVIL
+   El menú desplegable en pantallas pequeñas.
+══════════════════════════ */
+
+.mobile-menu {
+  display: none;          
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-top: 1px solid var(--cyan);
+  padding: 0;
+}
+
+/* JS agrega "open" al hacer click en el botón hamburguesa */
+.mobile-menu.open {
+  display: flex;
+}
+
+.mobile-menu li {
+  width: 100%;
+}
+
+.mobile-menu a {
+  display: block;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.7rem;
+  border-bottom: 1px solid var(--text-dim);
+}
+
+.mobile-menu li:last-child a {
+  border-bottom: none;
+}
+
+/* ══════════════════════════
+   BOTÓN HAMBURGUESA
+   Las 3 líneas que se animan en una X.
+══════════════════════════ */
+
+.nav-toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 36px;
+  height: 36px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  padding: 8px;
+  flex-shrink: 0;
+  transition: border-color 0.2s;
+}
+
+.nav-toggle:hover {
+  border-color: var(--cyan);
+}
+
+/* Cada línea del ícono hamburguesa */
+.nav-toggle span {
+  display: block;
+  width: 100%;
+  height: 1.5px;
+  background: var(--cyan);
+  transition: transform 0.25s, opacity 0.25s;
+  transform-origin: center;
+}
+
+/* ══════════════════════════
+   HISTORIA — SECCIÓN
+   Aquí controlamos tipografía e imágenes internas.
+══════════════════════════ */
+
+.historia {
+  margin-bottom: 3rem;
+}
+
+/* Título de sección con fuente HUD */
+.historia h2 {
+  font-family: var(--font-hud);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--cyan);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+
+/* Párrafos del relato */
+.historia p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-main);
+  margin-bottom: 1rem;
+}
+
+.historia p:last-child {
+  margin-bottom: 0;
+}
+
+/* ══════════════════════════
+   HISTORIA — IMÁGENES
+   Bootstrap "img-fluid d-block mx-auto rounded" ya maneja
+   responsividad y centrado. Aquí forzamos tamaño consistente
+   y separación vertical entre párrafo e imagen.
+══════════════════════════ */
+
+.historia img {
+  width: 100%;
+  max-width: 600px;      /* Límite de ancho para no estirar demasiado */
+  height: 300px;         /* Altura fija para consistencia entre imágenes */
+  object-fit: scale-down;
+  object-position: top center;
+  margin: 1.25rem auto;
+  border: 1px solid var(--border);
+  /* border-radius viene de la clase "rounded" de Bootstrap */
+}
+
+/* ══════════════════════════
+   MODELOS — SECCIÓN
+   Contiene el grid de tarjetas de transformación.
+══════════════════════════ */
+
+.Modelos {
+  margin-bottom: 3rem;
+}
+
+.Modelos h2 {
+  font-family: var(--font-hud);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--cyan);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+
+/* ══════════════════════════
+   MODELOS — GRID DE TARJETAS
+   CSS Grid propio en lugar del grid de Bootstrap.
+   auto-fill + minmax crea columnas responsivas automáticamente
+   sin necesidad de clases col-md-4 etc. de Bootstrap.
+══════════════════════════ */
+
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+/* ══════════════════════════
+   MODELOS — TARJETA INDIVIDUAL
+   Cada <article class="card-forms"> es una tarjeta.
+   display: flex + flex-direction: column permite que
+   el tag quede siempre al fondo sin importar el largo del texto.
+══════════════════════════ */
+
+.card-forms {
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s;
+}
+
+.card-forms:hover {
+  border-color: var(--cyan-dim);
+}
+
+/* ══════════════════════════
+   MODELOS — IMAGEN DE TARJETA
+   aspect-ratio da altura uniforme a todas las imágenes.
+   object-fit: contain muestra sprites completos sin recortar.
+══════════════════════════ */
+
+.card-img-warp {
+  width: 100%;
+  aspect-ratio: 3 / 4;   /* Proporción vertical uniforme */
+  overflow: hidden;
+  background: var(--bg-panel);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-img-warp img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;       /* No recorta — muestra el sprite completo */
+  object-position: center;
+  padding: 8px;              /* Respiro interno para el sprite */
+}
+
+/* ══════════════════════════
+   MODELOS — CONTENIDO DE TARJETA
+   flex: 1 en card-desc empuja el tag siempre hacia abajo,
+   haciendo todas las tarjetas visualmente consistentes.
+══════════════════════════ */
+
+.card-body {
+  padding: 10px 12px 12px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Etiqueta pequeña encima del nombre ("Forma") */
+.card-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+/* Nombre del modelo */
+.card-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+
+/* Descripción corta — flex:1 lo estira para empujar el tag al fondo */
+.card-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 8px;
+  flex: 1;
+}
+
+/* ══════════════════════════
+   MODELOS — TAGS DE ELEMENTO
+   Cada modelo tiene su color propio que representa
+   el elemento o tipo de fusión.
+   align-self: flex-start evita que el tag se estire todo el ancho.
+══════════════════════════ */
+
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 999px;
+  align-self: flex-start;
+}
+
+.tag-hu { background: #313131; color: #C8E6FF; } /* Humanoide — gris neutro */
+.tag-x  { background: #215eb4; color: #C8E6FF; } /* Modelo X  — azul */
+.tag-zx { background: #a52727; color: #C8E6FF; } /* Modelo ZX — rojo */
+.tag-hx { background: #2e942e; color: #C8E6FF; } /* Modelo HX — verde (viento) */
+.tag-fx { background: #ae3712; color: #C8E6FF; } /* Modelo FX — naranja (fuego) */
+.tag-lx { background: #1a189c; color: #C8E6FF; } /* Modelo LX — azul oscuro (agua) */
+.tag-px { background: #43125c; color: #C8E6FF; } /* Modelo PX — morado (sombra) */
+.tag-ox { background: #2e0000; color: #C8E6FF; } /* Modelo OX — rojo oscuro (Omega) */
+
+/* ══════════════════════════
+   GALERÍA — SECCIÓN
+   Bootstrap "py-5" maneja el padding.
+   galeria-grid usa minmax más grande (280px) que las tarjetas
+   porque las imágenes de galería son horizontales.
+══════════════════════════ */
+
+.Galeria {
+  margin-bottom: 3rem;
+}
+
+.Galeria h2 {
+  font-family: var(--font-hud);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--cyan);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+
+/* ══════════════════════════
+   GALERÍA — GRID
+   minmax(280px) da más ancho que las tarjetas de modelos
+   porque las imágenes de arte conceptual son más anchas.
+══════════════════════════ */
+
+.galeria-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+/* ══════════════════════════
+   GALERÍA — ITEM (figure)
+   <figure> es el elemento semántico correcto para
+   imagen + descripción en HTML5.
+══════════════════════════ */
+
+.galeria-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s;
+}
+
+.galeria-item:hover {
+  border-color: var(--cyan-dim);
+}
+
+/* ══════════════════════════
+   GALERÍA — IMAGEN
+   Bootstrap "img-fluid" ya hace la imagen responsiva.
+   height fijo garantiza que todas las celdas tengan
+   el mismo alto independientemente del tamaño original.
+══════════════════════════ */
+
+.galeria-item img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+/* ══════════════════════════
+   GALERÍA — DESCRIPCIÓN (figcaption)
+   <figcaption> es el par semántico de <figure>.
+   border-top separa visualmente el texto de la imagen.
+══════════════════════════ */
+
+.galeria-item figcaption {
+  padding: 10px 14px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+}
+
+/* ══════════════════════════
+   FOOTER
+   footer-grid usa CSS Grid propio (2fr 1fr 1fr).
+   Los colores usan variables del proyecto para
+   mantener la estética sci-fi oscura.
+══════════════════════════ */
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: clamp(2.5rem, 5vw, 4rem) 0 2rem;
+}
+
+/* Grid de tres columnas: brand más ancha, dos cols de links iguales */
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  margin-bottom: 3rem;
+}
+
+/* Columna de marca: logo + descripción */
+.footer-brand .logo {
+  font-family: var(--font-hud);
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: var(--cyan);
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.08em;
+}
+
+.footer-brand .logo span {
+  color: var(--text-main);
+}
+
+.footer-brand p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  max-width: 30ch;
+  line-height: 1.7;
+}
+
+/* Título de columna de links */
+.footer-col h4 {
+  font-family: var(--font-hud);
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+/* Lista de links del footer */
+.footer-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.footer-col ul a {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  transition: color 0.2s;
+}
+
+.footer-col ul a:hover {
+  color: var(--cyan);
+}
+
+/* Barra inferior: copyright y links legales */
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* ══════════════════════════
+   RESPONSIVO — TABLET (768px)
+   Bootstrap ya maneja la mayoría del responsive con
+   sus clases d-none / d-md-flex.
+   Aquí ajustamos el grid de tarjetas y el footer.
+══════════════════════════ */
+
+@media (max-width: 768px) {
+
+  /* Tarjetas: columnas un poco más pequeñas en tablet */
+  .cards-container {
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  }
+
+  /* Footer: de 3 columnas a 1 columna en mobile */
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+/* ══════════════════════════
+   RESPONSIVO — MÓVIL (480px)
+   Ajustes finales para pantallas muy pequeñas.
+══════════════════════════ */
+
+@media (max-width: 480px) {
+
+  .Logo {
+    font-size: 0.8rem;
+  }
+
+  .site-header img {
+    width: 34px;
+    height: 34px;
+  }
+
+  /* En móvil muy pequeño: exactamente 2 columnas de tarjetas */
+  .cards-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Galería: 1 columna en móvil muy pequeño */
+  .galeria-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap');
+
+        :root {
+            --bg-deep:    #050A14;
+            --bg-panel:   #0A1628;
+            --bg-card:    #0D1F3C;
+            --cyan:       #fc6262;
+            --cyan-dim:   #0097A7;
+            --green-bio:  #00E676;
+            --text-main:  #C8E6FF;
+            --text-muted: #4A7A9B;
+            --text-dim:   #1E3A5F;
+            --border:     rgba(0, 229, 255, 0.2);
+            --font-hud:   'Orbitron', monospace;
+            --font-body:  'Exo 2', sans-serif;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html  { scroll-behavior: smooth; }
+        body  { background-color: var(--bg-deep); color: var(--text-main); font-family: var(--font-body); font-size: 16px; line-height: 1.6; min-height: 100vh; }
+        img   { display: block; max-width: 100%; }
+        a     { text-decoration: none; color: inherit; }
+        ul    { list-style: none; }
+
+        /* ── LOGIN ─────────────────────────────── */
+        #divLogin {
+            min-height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            background-color: var(--bg-deep);
+            background-image:
+                radial-gradient(ellipse at 65% 35%, rgba(252,98,98,.12) 0%, transparent 55%),
+                radial-gradient(ellipse at 25% 75%, rgba(0,151,167,.08) 0%, transparent 50%);
+        }
+        .login-card {
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            border-top: 2px solid var(--cyan);
+            border-radius: 12px;
+            padding: 2.5rem 2rem;
+            width: 100%; max-width: 420px;
+            box-shadow: 0 0 60px rgba(252,98,98,.1);
+        }
+        .login-logo     { font-family: var(--font-hud); font-weight: 900; font-size: 1.7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--cyan); }
+        .login-subtitle { font-family: var(--font-hud); font-size: .58rem; letter-spacing: .18em; text-transform: uppercase; color: var(--text-muted); margin-top: .25rem; }
+        .login-card label { font-family: var(--font-hud); font-size: .58rem; letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); }
+        .login-card .form-control { background: var(--bg-card); border: 1px solid var(--text-dim); color: var(--text-main); border-radius: 6px; padding: .7rem 1rem; font-family: var(--font-body); transition: border-color .2s; }
+        .login-card .form-control:focus { background: var(--bg-card); border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(252,98,98,.15); color: var(--text-main); }
+        .login-card .form-control::placeholder { color: var(--text-dim); }
+        .btn-hud { background: var(--cyan); border: none; border-radius: 6px; color: #fff; font-family: var(--font-hud); font-weight: 700; font-size: .72rem; letter-spacing: .14em; padding: .75rem; text-transform: uppercase; width: 100%; transition: background .2s, transform .1s; cursor: pointer; }
+        .btn-hud:hover  { background: #e04444; }
+        .btn-hud:active { transform: scale(.98); }
+        .login-hint { font-size: .7rem; color: var(--text-dim); text-align: center; margin-top: .75rem; font-family: var(--font-hud); letter-spacing: .06em; }
+
+        /* ── HEADER ────────────────────────────── */
+        .site-header { background: var(--bg-panel); border-bottom: 1px solid var(--border); border-top: 2px solid var(--cyan); }
+        .site-header img { width: 42px; height: 42px; object-fit: cover; border: 1px solid var(--cyan-dim); flex-shrink: 0; transition: border-color 0.2s; }
+        .site-header img:hover { border-color: var(--cyan); }
+        .Logo { font-family: var(--font-hud); font-size: clamp(0.85rem, 2vw, 1.1rem); font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cyan); white-space: nowrap; flex-shrink: 0; }
+        .btn-logout { font-family: var(--font-hud); font-size: .54rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; background: transparent; border: 1px solid var(--text-dim); color: var(--text-muted); border-radius: 4px; padding: .35rem .8rem; cursor: pointer; transition: border-color .2s, color .2s; white-space: nowrap; }
+        .btn-logout:hover { border-color: var(--cyan); color: var(--cyan); }
+
+        /* ── NAV ────────────────────────────────── */
+        .site-nav { display: flex; align-items: center; gap: clamp(0.75rem, 2vw, 1.75rem); padding: 0; margin: 0; }
+        .site-nav a { font-family: var(--font-hud); font-size: 0.65rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); padding: 0.35rem 0; border-bottom: 1px solid transparent; transition: color 0.2s, border-color 0.2s; }
+        .site-nav a:hover { color: var(--cyan); border-bottom-color: var(--cyan); }
+        .site-nav li:first-child a { color: var(--cyan); border-bottom-color: var(--cyan); }
+        .mobile-menu { display: none; flex-direction: column; gap: 0; width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-top: 1px solid var(--cyan); padding: 0; }
+        .mobile-menu.open { display: flex; }
+        .mobile-menu li { width: 100%; }
+        .mobile-menu a { display: block; padding: 0.75rem 1.25rem; font-size: 0.7rem; border-bottom: 1px solid var(--text-dim); }
+        .mobile-menu li:last-child a { border-bottom: none; }
+        .nav-toggle { display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 36px; height: 36px; background: var(--bg-card); border: 1px solid var(--border); cursor: pointer; padding: 8px; flex-shrink: 0; transition: border-color 0.2s; }
+        .nav-toggle:hover { border-color: var(--cyan); }
+        .nav-toggle span { display: block; width: 100%; height: 1.5px; background: var(--cyan); transition: transform 0.25s, opacity 0.25s; transform-origin: center; }
+
+        /* ── HISTORIA ───────────────────────────── */
+        .historia { margin-bottom: 3rem; }
+        .historia h2 { font-family: var(--font-hud); font-size: 22px; font-weight: 700; color: var(--cyan); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1.25rem; }
+        .historia p { font-size: 15px; line-height: 1.7; color: var(--text-main); margin-bottom: 1rem; }
+        .historia p:last-child { margin-bottom: 0; }
+        .historia img { width: 100%; max-width: 600px; height: 300px; object-fit: scale-down; object-position: top center; margin: 1.25rem auto; border: 1px solid var(--border); }
+
+        /* ── MODELOS ────────────────────────────── */
+        .Modelos { margin-bottom: 3rem; }
+        .Modelos h2 { font-family: var(--font-hud); font-size: 22px; font-weight: 700; color: var(--cyan); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1.25rem; }
+        .cards-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+        .card-forms { width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; transition: border-color 0.2s; }
+        .card-forms:hover { border-color: var(--cyan-dim); }
+        .card-img-warp { width: 100%; aspect-ratio: 3 / 4; overflow: hidden; background: var(--bg-panel); display: flex; align-items: center; justify-content: center; }
+        .card-img-warp img { width: 100%; height: 100%; object-fit: contain; object-position: center; padding: 8px; }
+        .card-body  { padding: 10px 12px 12px; flex: 1; display: flex; flex-direction: column; }
+        .card-label { font-size: 11px; color: var(--text-muted); margin-bottom: 2px; }
+        .card-name  { font-size: 14px; font-weight: 500; color: var(--text-main); margin-bottom: 4px; }
+        .card-desc  { font-size: 12px; color: var(--text-muted); line-height: 1.5; margin-bottom: 8px; flex: 1; }
+        .tag { display: inline-block; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 999px; align-self: flex-start; }
+        .tag-hu { background: #313131; color: #C8E6FF; }
+        .tag-x  { background: #215eb4; color: #C8E6FF; }
+        .tag-zx { background: #a52727; color: #C8E6FF; }
+        .tag-hx { background: #2e942e; color: #C8E6FF; }
+        .tag-fx { background: #ae3712; color: #C8E6FF; }
+        .tag-lx { background: #1a189c; color: #C8E6FF; }
+        .tag-px { background: #43125c; color: #C8E6FF; }
+        .tag-ox { background: #2e0000; color: #C8E6FF; }
+
+        /* ── GALERIA ────────────────────────────── */
+        .Galeria { margin-bottom: 3rem; }
+        .Galeria h2 { font-family: var(--font-hud); font-size: 22px; font-weight: 700; color: var(--cyan); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1.25rem; }
+        .galeria-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+        .galeria-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; transition: border-color 0.2s; }
+        .galeria-item:hover { border-color: var(--cyan-dim); }
+        .galeria-item img { width: 100%; height: 200px; object-fit: cover; object-position: top center; display: block; }
+        .galeria-item figcaption { padding: 10px 14px 14px; font-size: 13px; line-height: 1.5; color: var(--text-muted); border-top: 1px solid var(--border); }
+
+        /* ── FOOTER ─────────────────────────────── */
+        .site-footer { border-top: 1px solid var(--border); padding: clamp(2.5rem, 5vw, 4rem) 0 2rem; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); margin-bottom: 3rem; }
+        .footer-brand .logo { font-family: var(--font-hud); font-size: 1.1rem; font-weight: 900; color: var(--cyan); margin-bottom: 0.75rem; letter-spacing: 0.08em; }
+        .footer-brand .logo span { color: var(--text-main); }
+        .footer-brand p { font-size: 0.85rem; color: var(--text-muted); max-width: 30ch; line-height: 1.7; }
+        .footer-col h4 { font-family: var(--font-hud); font-size: 0.65rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; color: var(--text-muted); margin-bottom: 1rem; }
+        .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+        .footer-col ul a { font-size: 0.88rem; color: var(--text-muted); transition: color 0.2s; }
+        .footer-col ul a:hover { color: var(--cyan); }
+        .footer-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 2rem; border-top: 1px solid var(--border); font-size: 0.76rem; color: var(--text-muted); gap: 1rem; flex-wrap: wrap; }
+
+        /* ── MODAL ──────────────────────────────── */
+        .modal-content { background: var(--bg-panel); border: 1px solid var(--border); border-top: 2px solid var(--cyan); color: var(--text-main); border-radius: 10px; }
+        .modal-header  { border-bottom: 1px solid var(--border); }
+        .modal-footer  { border-top: 1px solid var(--border); }
+        .modal-title   { font-family: var(--font-hud); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--cyan); }
+        .btn-close     { filter: invert(1) brightness(.7); }
+
+        /* ── RESPONSIVE ─────────────────────────── */
+        @media (max-width: 768px) {
+            .cards-container { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+            .footer-grid     { grid-template-columns: 1fr; gap: 2rem; }
+        }
+        @media (max-width: 480px) {
+            .Logo            { font-size: 0.8rem; }
+            .site-header img { width: 34px; height: 34px; }
+            .cards-container { grid-template-columns: repeat(2, 1fr); }
+            .galeria-grid    { grid-template-columns: 1fr; }
+        }
+    

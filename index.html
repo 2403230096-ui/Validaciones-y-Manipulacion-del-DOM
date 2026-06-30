@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<!-- 
+    Lopez Angulo Marco Adel
+    Ing. Desarrollo de Software
+    CESUN Universidad
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MegaMan ZX</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+    <!-- Fuente personalizada e iconos del proyecto -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- ================================================
+     DIV PADRE 1 — LOGIN
+     Al cargar: visible. Se oculta tras autenticacion.
+================================================ -->
+<div id="divLogin">
+<div class="login-card">
+<div class="text-center mb-4">
+<div class="login-logo">Megaman ZX</div>
+<div class="login-subtitle">Sistema de acceso · Guardianes</div>
+</div>
+<div class="mb-3">
+<label class="form-label d-block mb-1" for="inputUsuario">Usuario</label>
+<input autocomplete="username" class="form-control" id="inputUsuario" placeholder="Ingresa tu usuario" type="text"/>
+</div>
+<div class="mb-4">
+<label class="form-label d-block mb-1" for="inputPassword">Contrasena</label>
+<input autocomplete="current-password" class="form-control" id="inputPassword" placeholder="••••••••" type="password"/>
+</div>
+<button class="btn-hud" id="btnLogin">
+<i class="bi bi-shield-lock-fill me-2"></i>Acceder al sistema
+        </button>
+<p class="login-hint mt-2">
+            user: <strong style="color:var(--text-muted)">admin</strong>
+             · 
+            pass: <strong style="color:var(--text-muted)">12345</strong>
+</p>
+</div>
+</div>
+<!-- ================================================
+     DIV PADRE 2 — APLICACION PRINCIPAL (MEGAMAN ZX)
+     Al cargar: oculto (display:none).
+================================================ -->
+<div id="divApp" style="display:none;">
+<!-- HEADER -->
+<header class="site-header sticky-top">
+<div class="container">
+<div class="d-flex align-items-center gap-3 py-2">
+<img alt="Megaman ZX / Nintendo DS Cover" src="https://i.pinimg.com/736x/6e/37/be/6e37becde8194a10199e096ed895374d.jpg"/>
+<a class="Logo" href="#">Megaman ZX</a>
+<button aria-expanded="false" aria-label="Abrir menu" class="nav-toggle d-md-none ms-auto" id="nav-toggle">
+<span></span><span></span><span></span>
+</button>
+<nav aria-label="Navegacion Principal" class="ms-auto d-none d-md-block">
+<ul class="site-nav" id="main-nav">
+<li><a href="#historia">Inicio</a></li>
+<li><a href="#historia">Historia</a></li>
+<li><a href="#modelos">Modelos</a></li>
+<li><a href="#galeria">Galeria</a></li>
+</ul>
+</nav>
+<!-- PASO 4: Boton Cerrar Sesion -->
+<button class="btn-logout d-none d-md-flex align-items-center gap-1" id="btnLogout">
+<i class="bi bi-box-arrow-left"></i> Salir
+                </button>
+</div>
+<!-- Menu movil -->
+<ul class="site-nav mobile-menu" id="mobile-nav">
+<li><a href="#historia">Inicio</a></li>
+<li><a href="#historia">Historia</a></li>
+<li><a href="#modelos">Modelos</a></li>
+<li><a href="#galeria">Galeria</a></li>
+<li>
+<a href="#" id="btnLogoutMobile" style="color:var(--cyan);">
+<i class="bi bi-box-arrow-left me-1"></i>Cerrar sesion
+                    </a>
+</li>
+</ul>
+</div>
+</header>
+<!-- HISTORIA -->
+<section class="historia" id="historia">
+<div class="container py-5">
+<h2>Historia</h2>
+<p>Giro Express es contratado para entregar un paquete a los Guardianes, pero son atacados por Mavericks. Vent/Aile queda separado de Girouette, terminando cerca del punto de encuentro donde Prairie y los Guardianes tambien estan bajo ataque. Para salvarlos, Vent/Aile usa el paquete — el Biometal Modelo X — para fusionarse. Tras derrotar a los Mavericks, Vent/Aile se une a los Guardianes para usar el Modelo X y encontrar a Giro.</p>
+<img alt="Beginning" class="img-fluid d-block mx-auto rounded" src="https://static.wikitide.net/megamanwiki/4/45/MMZX_Scene_02_%28Aile%29.png"/>
+<p>Vent/Aile se reencuentra con Giro, descubriendo que es el portador del Modelo Z y que en secreto ya era un Guardian. Poco despues, una ciudad es atacada por Mavericks, por lo que Vent/Aile y Giro acuden al lugar. Sin embargo, Giro es superado por Serpent, Prometheus y Pandora. Serpent manipula a Giro usando el Modelo W, obligandolo a combatir contra Vent/Aile. Despues, Serpent mata a Giro y se retira dejando a los Mavericks terminar el trabajo. Desesperado, Vent/Aile realiza la Doble Fusion con el Modelo Z para crear el Modelo ZX, y escapa.</p>
+<img alt="Combinacion de Modelos" class="img-fluid d-block mx-auto rounded" src="https://static.wikitide.net/megamanwiki/9/99/ModelZX_aile.jpg"/>
+<p>Vent/Aile regresa con los Guardianes y planea liberar los otros cuatro Biometales en manos de las fuerzas de Serpent. Cazan a los Pseudoroids que trabajan para Slither Inc., obteniendo en el proceso los Modelos H, L, F y P. Tras derrotar a cuatro Pseudoroids, Serpent envia a Prometheus y Pandora a atacar la Base de los Guardianes, pero Vent/Aile los repele.</p>
+<img alt="Pelea en Base" class="img-fluid d-block mx-auto rounded" src="https://static.wikitide.net/megamanwiki/3/38/Prometheus%26pandora.jpg"/>
+<p>Una vez derrotados los ocho Pseudoroids y completados los cuatro Biometales, Vent/Aile usa sus contrasenias para abrir el sello y llegar al nucleo del Modelo W antes que Serpent. Sin embargo, Pandora interviene y permite que Serpent extraiga el nucleo. Vent/Aile se infiltra en las oficinas de Slither Inc. para detenerlo, pero su odio hacia Serpent es usado como clave final para despertar el nucleo del Modelo W. A pesar de esto, los seis Biometales impulsan a Vent/Aile a proteger lo que ama, logrando derrotar a Serpent y al Modelo W. Serpent muere y el Modelo W es aparentemente destruido.</p>
+<img alt="Model W" class="img-fluid d-block mx-auto rounded" src="https://static.wikitide.net/megamanwiki/6/6b/Serpent_-_modelWcore.jpg"/>
+<p>Tras la explosion, Vent/Aile recibe la visita del Cyber-elfo de Giro, quien los urge a seguir luchando por la paz. Luego se reunen con Prairie y los Guardianes, prometiendo trabajar por un futuro mejor.</p>
+<img alt="Final" class="img-fluid d-block mx-auto rounded" src="https://static.wikitide.net/megamanwiki/5/55/ZX_end_aile.jpg"/>
+</div>
+</section>
+<!-- MODELOS -->
+<section class="Modelos" id="modelos">
+<div class="container py-5">
+<h2>Modelos</h2>
+<div class="cards-container">
+<article class="card-forms">
+<div class="card-img-warp"><img alt="Humanoide Form" src="https://i.pinimg.com/736x/0e/34/1e/0e341e28b477a880fd293e5c123227b4.jpg"/></div>
+<div class="card-body"><p class="card-label">Forma</p><p class="card-name">Humanoide</p><p class="card-desc">Forma base de Aile/Vent</p><span class="tag tag-hu">Simbolo Hu</span></div>
+</article>
+<article class="card-forms">
+<div class="card-img-warp"><img alt="Modelo X" src="https://static.wikitide.net/megamanwiki/c/c5/AileModelX.png"/></div>
+<div class="card-body"><p class="card-label">Forma</p><h3 class="card-name">Modelo X</h3><p class="card-desc">Basado en el legendario X</p><span class="tag tag-x">Simbolo X</span></div>
+</article>
+<article class="card-forms">
+<div class="card-img-warp"><img alt="Modelo ZX" src="https://static.wikitide.net/megamanwiki/2/2f/AileModelZX.png"/></div>
+<div class="card-body"><p class="card-label">Forma</p><h3 class="card-name">Modelo ZX</h3><p class="card-desc">La combinacion del Modelo X y Modelo Z, el MegaMan definitivo</p><span class="tag tag-zx">Simbolo ZX</span></div>
+</article>
+<article class="card-forms">
+<div class="card-img-warp"><img alt="Modelo HX" src="https://static.wikitide.net/megamanwiki/c/cb/VentModelHX.png"/></div>
+<div class="card-body"><p class="card-label">Forma</p><h3 class="card-name">Modelo HX</h3><p class="card-desc">La combinacion del Modelo X y Modelo H, el MegaMan del viento</p><span class="tag tag-hx">Simbolo HX</span></div>
+</article>
+<article class="card-forms">
+<div class="card-img-warp"><img alt="Modelo FX" src="https://static.wikitide.net/megamanwiki/a/a0/VentModelFX.png"/></div>
+<div class="card-body"><p class="card-label">Forma</p><h3 class="card-name">Modelo FX</h3><p class="card-desc">La combinacion del Modelo X y Modelo F, el MegaMan del fuego</p><span class="tag tag-fx">Simbolo FX</span></div>
+</article>
+<article class="card-forms">
+<div class="card-img-warp"><img alt="Modelo LX" src="https://static.wikitide.net/megamanwiki/5/5d/AileModelLX.png"/></div>
+<div class="card-body"><p class="card-label">Forma</p><h3 class="card-name">Modelo LX</h3><p class="card-desc">La combinacion del Modelo X y Modelo L, el MegaMan del agua</p><span class="tag tag-lx">Simbolo LX</span></div>
+</article>
+<article class="card-forms">
+<div class="card-img-warp"><img alt="Modelo PX" src="https://static.wikitide.net/megamanwiki/c/c0/AileModelPX.png"/></div>
+<div class="card-body"><p class="card-label">Forma</p><h3 class="card-name">Modelo PX</h3><p class="card-desc">La combinacion del Modelo X y Modelo P, el MegaMan de las sombras</p><span class="tag tag-px">Simbolo PX</span></div>
+</article>
+<article class="card-forms">
+<div class="card-img-warp"><img alt="Modelo OX" src="https://static.wikitide.net/megamanwiki/e/e7/OXaile.png"/></div>
+<div class="card-body"><p class="card-label">Forma</p><h3 class="card-name">Modelo OX</h3><p class="card-desc">La combinacion del Modelo X y el biometal Omega, el MegaMan Zero Original</p><span class="tag tag-ox">Simbolo OX</span></div>
+</article>
+</div>
+</div>
+</section>
+<!-- GALERIA -->
+<section class="Galeria" id="galeria">
+<div class="container py-5">
+<h2>Galeria</h2>
+<div class="galeria-grid">
+<figure class="galeria-item"><img alt="Aile Modelo X" class="img-fluid" src="https://static.wikitide.net/megamanwiki/1/1d/Aile_Model_X_concept_art.jpeg"/><figcaption>Arte conceptual de Aile</figcaption></figure>
+<figure class="galeria-item"><img alt="Vent Modelo X" class="img-fluid" src="https://static.wikitide.net/megamanwiki/7/7b/Vent_concept_art..jpeg"/><figcaption>Arte conceptual de Vent</figcaption></figure>
+<figure class="galeria-item"><img alt="Biometal X" class="img-fluid" src="https://static.wikitide.net/megamanwiki/e/e6/Biometal_X.png"/><figcaption>Biometal X</figcaption></figure>
+<figure class="galeria-item"><img alt="Biometal Z" class="img-fluid" src="https://static.wikitide.net/megamanwiki/9/96/Biometal_Z.png"/><figcaption>Biometal Z</figcaption></figure>
+<figure class="galeria-item"><img alt="Biometal F" class="img-fluid" src="https://static.wikitide.net/megamanwiki/2/2b/Biometal_F.png"/><figcaption>Biometal F</figcaption></figure>
+<figure class="galeria-item"><img alt="Biometal H" class="img-fluid" src="https://static.wikitide.net/megamanwiki/a/a3/Biometal_H.png"/><figcaption>Biometal H</figcaption></figure>
+<figure class="galeria-item"><img alt="Biometal L" class="img-fluid" src="https://static.wikitide.net/megamanwiki/a/ab/Biometal_L.png"/><figcaption>Biometal L</figcaption></figure>
+<figure class="galeria-item"><img alt="Biometal P" class="img-fluid" src="https://static.wikitide.net/megamanwiki/f/fd/Biometal_P.png"/><figcaption>Biometal P</figcaption></figure>
+<figure class="galeria-item"><img alt="Gyro Modelo Z" class="img-fluid" src="https://static.wikitide.net/megamanwiki/4/47/Gyro_Model_Z_concept_art.jpg"/><figcaption>Arte conceptual de Gyro</figcaption></figure>
+<figure class="galeria-item"><img alt="Vent Modelo F" class="img-fluid" src="https://static.wikitide.net/megamanwiki/b/b9/ModelFX_concept.jpg"/><figcaption>Arte conceptual del Modelo F</figcaption></figure>
+<figure class="galeria-item"><img alt="Vent Modelo H" class="img-fluid" src="https://static.wikitide.net/megamanwiki/3/31/ModelHX_concept.jpg"/><figcaption>Arte conceptual del Modelo H</figcaption></figure>
+<figure class="galeria-item"><img alt="Vent Modelo L" class="img-fluid" src="https://static.wikitide.net/megamanwiki/6/63/ModelLX_concept.jpg"/><figcaption>Arte conceptual del Modelo L</figcaption></figure>
+<figure class="galeria-item"><img alt="Vent Modelo P" class="img-fluid" src="https://static.wikitide.net/megamanwiki/e/ee/ModelPX_concept.jpg"/><figcaption>Arte conceptual del Modelo P</figcaption></figure>
+<figure class="galeria-item"><img alt="Vent Modelo ZX" class="img-fluid" src="https://static.wikitide.net/megamanwiki/4/49/ModelZX_concept.jpg"/><figcaption>Arte conceptual del Modelo ZX</figcaption></figure>
+</div>
+</div>
+</section>
+<!-- FOOTER -->
+<section class="footer">
+<footer class="site-footer">
+<div class="container">
+<div class="footer-grid">
+<div class="footer-brand">
+<p class="logo">Megaman <span>ZX</span></p>
+<p>Un miniblog sobre el universo de Megaman ZX — historia, personajes y biometales.</p>
+</div>
+<div class="footer-col">
+<h4>Secciones</h4>
+<ul><li><a href="#historia">Historia</a></li><li><a href="#modelos">Modelos</a></li><li><a href="#galeria">Galeria</a></li></ul>
+</div>
+<div class="footer-col">
+<h4>Blog</h4>
+<ul><li><a href="#">Acerca de</a></li><li><a href="#">Colaborar</a></li><li><a href="#">Contacto</a></li><li><a href="#">RSS</a></li></ul>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© 2026 Megaman ZX MiniBlog.</span>
+<span>Privacidad · Terminos</span>
+</div>
+</div>
+</footer>
+</section>
+</div><!-- /divApp -->
+<!-- ================================================
+     MODAL — Errores de validacion
+================================================ -->
+<div aria-hidden="true" aria-labelledby="modalErrorLabel" class="modal fade" id="modalError" tabindex="-1">
+<div class="modal-dialog modal-dialog-centered">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title" id="modalErrorLabel">
+<i class="bi bi-exclamation-triangle-fill me-2" style="color:var(--cyan)"></i>
+<span id="modalErrorTitulo">Aviso</span>
+</h5>
+<button aria-label="Cerrar" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body" id="modalErrorMensaje" style="font-size:.9rem;color:var(--text-main);"></div>
+<div class="modal-footer">
+<button class="btn-hud" data-bs-dismiss="modal" style="width:auto;padding:.55rem 1.5rem;" type="button">Entendido</button>
+</div>
+</div>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Script: Menu hamburguesa (logica original del proyecto) -->
+<script>
+    const toggle    = document.getElementById('nav-toggle');
+    const mobileNav = document.getElementById('mobile-nav');
+    toggle.addEventListener('click', () => {
+        const open = mobileNav.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open);
+        const spans = toggle.querySelectorAll('span');
+        if (open) {
+            spans[0].style.transform = 'translateY(6.5px) rotate(45deg)';
+            spans[1].style.opacity   = '0';
+            spans[2].style.transform = 'translateY(-6.5px) rotate(-45deg)';
+        } else {
+            spans.forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+        }
+    });
+    document.addEventListener('click', (e) => {
+        if (!toggle.contains(e.target) && !mobileNav.contains(e.target)) {
+            mobileNav.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
+            toggle.querySelectorAll('span').forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+        }
+    });
+</script>
+<!-- Script: Logica SPA — Login / Logout / Validaciones -->
+<script>
+    // Credenciales estaticas (hardcoded)
+    var USUARIO_VALIDO     = "admin";
+    var CONTRASENIA_VALIDA = "12345";
+
+    // Referencias al DOM
+    var divLogin  = document.getElementById("divLogin");
+    var divApp    = document.getElementById("divApp");
+    var btnLogin  = document.getElementById("btnLogin");
+    var inputUsr  = document.getElementById("inputUsuario");
+    var inputPwd  = document.getElementById("inputPassword");
+
+    // Modal Bootstrap
+    var modalErrorEl  = document.getElementById("modalError");
+    var modalTitulo   = document.getElementById("modalErrorTitulo");
+    var modalMensaje  = document.getElementById("modalErrorMensaje");
+    var modalError    = new bootstrap.Modal(modalErrorEl);
+
+    // Funcion auxiliar: mostrar modal de error
+    function mostrarError(titulo, mensaje) {
+        modalTitulo.textContent  = titulo;
+        modalMensaje.textContent = mensaje;
+        modalError.show();
+    }
+
+    // PASO 2: Validacion y logica de acceso
+    btnLogin.addEventListener("click", function () {
+        var usuario    = inputUsr.value.trim();
+        var contrasenia = inputPwd.value.trim();
+
+        if (usuario === "" && contrasenia === "") {
+            mostrarError("Campos requeridos", "Debes ingresar tu usuario y contrasena para acceder al sistema.");
+            return;
+        }
+        if (usuario === "") {
+            mostrarError("Campo requerido", "El campo 'Usuario' no puede estar vacio.");
+            return;
+        }
+        if (contrasenia === "") {
+            mostrarError("Campo requerido", "El campo 'Contrasena' no puede estar vacio.");
+            return;
+        }
+        if (usuario !== USUARIO_VALIDO || contrasenia !== CONTRASENIA_VALIDA) {
+            mostrarError("Acceso denegado", "Usuario o contrasena incorrectos. Verifica tus credenciales e intenta de nuevo.");
+            inputPwd.value = "";
+            return;
+        }
+
+        // PASO 3: Transicion SPA — acceso exitoso
+        divLogin.style.display = "none";
+        divApp.style.display   = "block";
+        window.scrollTo(0, 0);
+    });
+
+    // PASO 4: Funcion de cierre de sesion
+    function cerrarSesion() {
+        divApp.style.display   = "none";
+        divLogin.style.display = "flex";
+        inputUsr.value = "";
+        inputPwd.value = "";
+        window.scrollTo(0, 0);
+    }
+
+    // Boton Salir — navbar desktop
+    document.getElementById("btnLogout").addEventListener("click", cerrarSesion);
+
+    // Boton Cerrar sesion — menu movil
+    document.getElementById("btnLogoutMobile").addEventListener("click", function (e) {
+        e.preventDefault();
+        cerrarSesion();
+    });
+
+    // Enter para hacer login
+    [inputUsr, inputPwd].forEach(function (campo) {
+        campo.addEventListener("keydown", function (e) {
+            if (e.key === "Enter") btnLogin.click();
+        });
+    });
+</script>
+</body>
+</html>
